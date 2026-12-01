@@ -88,7 +88,7 @@ microservice-chart:
     SERVICE_BUS_SESSION_POLL_QUEUE_NAME: "posgw.cmd.session.poll"
     SERVICE_BUS_SESSION_EXPIRE_QUEUE_NAME: "posgw.cmd.session.expire"
     SERVICE_BUS_SYSTEM_TELEMETRY_TOPIC_NAME: "posgw.evt.sys.telemetry"
-    REDIS_PORT: "6380"
+    REDIS_PORT: "10000"
     REDIS_SSL_ENABLED: "true"
     REDIS_TIMEOUT: "2000ms"
     REDIS_CONNECTION_TIMEOUT: "2000ms"
