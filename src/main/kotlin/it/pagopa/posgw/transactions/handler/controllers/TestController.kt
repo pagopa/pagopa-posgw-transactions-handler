@@ -322,12 +322,14 @@ class TestController(
                         listOf("debug-terminal"),
                         UUID.randomUUID().toString()),
                     timestamp = at)
+
             DEBT_POSITION_CREATED_EVT ->
-                DeptPositionCreatedEvent(
+                DebtPositionCreatedEvent(
                     sessionId,
                     DebtPositionCreatedData(
                         listOf(DebtPosition("debug-iupd", "debug-rpt-id", "debug-debtor-hash"))),
                     timestamp = at)
+
             TRANSACTION_ACTIVATED_EVT ->
                 TransactionActivatedEvent(
                     sessionId,
@@ -337,15 +339,19 @@ class TestController(
                             TransactionActivatedData.ActivationInfo(
                                 "debug-payment-token", "debug-rpt-id", 1000, "OK", null))),
                     timestamp = at)
+
             AUTH_REQUESTED_EVT ->
                 AuthRequestedEvent(
                     sessionId, AuthRequestedData("debug-terminal", "debug-auth"), timestamp = at)
+
             AUTH_REQUEST_ERROR_EVT ->
                 AuthRequestErrorEvent(
                     sessionId, AuthRequestErrorData("504", "debug auth error"), timestamp = at)
+
             AUTH_REQUEST_RETRIED_EVT ->
                 AuthRequestRetriedEvent(
                     sessionId, AuthRequestRetriedData("504", "debug auth error", 1), timestamp = at)
+
             AUTH_OUTCOME_RECEIVED_EVT ->
                 AuthOutcomeReceivedEvent(
                     sessionId,
@@ -354,22 +360,27 @@ class TestController(
                             "AUTHORIZED", "000000000000", "debug-auth-code"),
                         InstrumentDetails.CardDetails("VISA", "0000", "000000")),
                     timestamp = at)
+
             CI_NOTIFIED_EVT -> CiNotifiedEvent(sessionId, timestamp = at)
             CI_NTF_ERROR_EVT ->
                 CiNtfErrorEvent(sessionId, CiNtfErrorData("503", "debug ci error"), timestamp = at)
+
             CI_NTF_RETRIED_EVT ->
                 CiNtfRetriedEvent(
                     sessionId, CiNtfRetriedData(1, "503", "debug ci error"), timestamp = at)
+
             CI_NTF_EXPIRED_EVT -> CiNotifyExpiredEvent(sessionId, timestamp = at)
             ECOMM_NOTIFIED_EVT -> EcommNotifyEvent(sessionId, timestamp = at)
             ECOMM_NTF_ERROR_EVT ->
                 EcommNtfErrorEvent(
                     sessionId, EcommNtfErrorData("503", "debug ecommerce error"), timestamp = at)
+
             ECOMM_NTF_RETRIED_EVT ->
                 EcommNtfRetriedEvent(
                     sessionId,
                     EcommNtfRetriedData(1, "503", "debug ecommerce error"),
                     timestamp = at)
+
             ECOMM_NTF_EXPIRED_EVT -> EcommNtfExpiredEvent(sessionId, timestamp = at)
             // atStatus values match the only flows that use these events
             ERROR_EVT ->
@@ -377,6 +388,7 @@ class TestController(
                     sessionId,
                     ErrorData("AUTH_REQUEST_ERROR", "400", "debug terminal error"),
                     timestamp = at)
+
             EXPIRED_EVT -> ExpiredEvent(sessionId, ExpiredData("CI_NTF_EXPIRED"), timestamp = at)
             RECONCILED_EVT -> ReconciledEvent(sessionId, timestamp = at)
         }
