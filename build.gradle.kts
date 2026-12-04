@@ -46,7 +46,7 @@ object Deps {
 }
 
 // posgw-common library version
-val posgwCommonVersion = "1.1.0"
+val posgwCommonVersion = "1.3.0-remove-starter-SNAPSHOT-df524ec"
 
 dependencies {
   // Open telemetry instrumentation
