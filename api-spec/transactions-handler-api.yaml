@@ -25,6 +25,136 @@ externalDocs:
 security:
   - PagopaApiKeyAuth: []
 paths:
+  /pos/sessions:
+    post:
+      tags:
+        - pagopa-pos-gateway-layer
+      summary: Create a new POS gateway pago PA payment session
+      security:
+        - PagopaApiKeyAuth: []
+      description: Create a new POS gateway pago PA payment session
+      operationId: posGatewayPostPaymentSession
+      parameters:
+        - $ref: "#/components/parameters/CorrelationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PosSessionRequest'
+      responses:
+        "200":
+          description: Operation completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PosSessionResponse"
+        "400":
+          description: Formally invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemJson"
+              example:
+                status: 400
+                detail: Bad Request
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemJson'
+        "404":
+          description: No result found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemJson"
+              example:
+                status: 404
+                detail: Not Found
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemJson"
+              example:
+                status: 500
+                detail: Internal server error
+        "502":
+          description: Bad gateway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemJson"
+              example:
+                status: 502
+                detail: Bad Gateway
+        "504":
+          description: Gateway timeout
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemJson"
+              example:
+                status: 504
+                detail: Gateway timeout
+  /pos/sessions/{sessionId}:
+    get:
+      tags:
+        - pagopa-pos-gateway-layer
+      summary: Get POS gateway pago PA payment session info
+      security:
+        - PagopaApiKeyAuth: []
+      description: Get POS gateway pago PA payment session info
+      operationId: posGatewayGetPaymentSession
+      parameters:
+        - $ref: '#/components/parameters/SessionIdPath'
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Payment session retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionStatusResponse'
+        '400':
+          description: Formally invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemJson'
+              example:
+                status: 400
+                detail: Bad request
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemJson'
+              example:
+                status: 401
+                detail: Unauthorized
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemJson'
+              example:
+                status: 404
+                detail: Not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemJson'
+              example:
+                status: 500
+                detail: Internal server error
   /pos/sessions/{sessionId}/auth-requests:
     patch:
       tags:
@@ -234,61 +364,6 @@ paths:
               example:
                 status: 504
                 detail: Gateway timeout
-  /pos/sessions/{sessionId}:
-    get:
-      tags:
-        - pagopa-pos-gateway-layer
-      summary: Get POS gateway pago PA payment session info
-      security:
-        - PagopaApiKeyAuth: []
-      description: Get POS gateway pago PA payment session info
-      operationId: posGatewayGetPaymentSession
-      parameters:
-        - $ref: '#/components/parameters/SessionIdPath'
-        - $ref: '#/components/parameters/CorrelationId'
-      responses:
-        '200':
-          description: Payment session retrieved successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SessionStatusResponse'
-        '400':
-          description: Formally invalid input
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemJson'
-              example:
-                status: 400
-                detail: Bad request
-        '401':
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemJson'
-              example:
-                status: 401
-                detail: Unauthorized
-        '404':
-          description: Not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemJson'
-              example:
-                status: 404
-                detail: Not found
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemJson'
-              example:
-                status: 500
-                detail: Internal server error
 components:
   parameters:
     CorrelationId:
@@ -510,6 +585,42 @@ components:
       minLength: 17
       maxLength: 17
       description: the PagoPA `Identificativo Univoco Versamento`, the unique identifier that will track the payment and will be received in reconciliation flows
+    LogicalOffice:
+      minLength: 1
+      maxLength: 20
+      type: string
+      examples:
+        - ANAGRAFE
+      description: Logical office id that want to initialize the payment
+    Workstation:
+      minLength: 1
+      maxLength: 20
+      type: string
+      examples:
+        - SPORTELLO_02
+      description: Identifier of the workstatio that want to initialize the payment
+    PspId:
+      type: string
+      examples:
+        - PSP_001
+      description: PSP unique identifier, assigned by PagoPA
+      minLength: 1
+      maxLength: 35
+    PspBrokerCode:
+      type: string
+      examples:
+        - INT_123
+      description: PSP broker unique identifier, assigned by PagoPA
+      minLength: 1
+      maxLength: 35
+    PspChannel:
+      type: string
+      examples:
+        - CANALE_POS
+      description: Channel identifier, identifies a payment service category and the
+        medium through which the transaction is processed
+      minLength: 1
+      maxLength: 35
     PaymentRequest:
       type: object
       required:
@@ -644,6 +755,98 @@ components:
           $ref: '#/components/schemas/UserFiscalCode'
         fullName:
           $ref: '#/components/schemas/DebtorFullName'
+    PosSessionRequest:
+      type: object
+      description: Request to inquiry for
+      required:
+        - psp
+        - creditorInstitution
+        - terminalIds
+      properties:
+        psp:
+          $ref: "#/components/schemas/PspInfo"
+        creditorInstitution:
+          $ref: "#/components/schemas/CreditorInstitutionInfo"
+        terminalIds:
+          type: array
+          minItems: 0
+          items:
+            $ref: "#/components/schemas/TerminalId"
+    CreditorInstitutionInfo:
+      type: object
+      description: CI information
+      required:
+        - fiscalCode
+      properties:
+        fiscalCode:
+          $ref: "#/components/schemas/CreditorInstitutionFiscalCode"
+        logicalOffice:
+          $ref: "#/components/schemas/LogicalOffice"
+        workstation:
+          $ref: "#/components/schemas/Workstation"
+    PspInfo:
+      type: object
+      description: PSP information
+      required:
+        - id
+        - broker
+        - channel
+      properties:
+        id:
+          $ref: "#/components/schemas/PspId"
+        broker:
+          $ref: "#/components/schemas/PspBrokerCode"
+        channel:
+          $ref: "#/components/schemas/PspChannel"
+    PosSessionResponse:
+      type: object
+      properties:
+        terminals:
+          type: array
+          items:
+            $ref: "#/components/schemas/PosTerminal"
+          minItems: 0
+        sessionId:
+          $ref: "#/components/schemas/SessionId"
+      required:
+        - terminals
+        - sessionId
+    PosTerminal:
+      type: object
+      required:
+        - id
+        - description
+        - status
+      properties:
+        id:
+          $ref: "#/components/schemas/TerminalId"
+        description:
+          $ref: "#/components/schemas/PosTerminalDescription"
+        status:
+          $ref: "#/components/schemas/PosTerminalStatus"
+        statusCode:
+          $ref: "#/components/schemas/PosTerminalStatusCode"
+    PosTerminalDescription:
+      type: string
+      examples:
+        - POS Sportello 02 - Main
+      description: An human readable POS terminal description
+      minLength: 1
+      maxLength: 50
+    PosTerminalStatus:
+      type: string
+      description: The POS terminal status
+      enum:
+        - AVAILABLE
+        - UNAVAILABLE
+        - MAINTENANCE
+    PosTerminalStatusCode:
+      type: string
+      description: POS terminal status code related to POS status
+      enum:
+        - S0001
+        - S0002
+        - S0003
     SessionStatusResponse:
       type: object
       required:
