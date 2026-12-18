@@ -762,6 +762,7 @@ components:
         - psp
         - creditorInstitution
         - terminalIds
+        - routing
       properties:
         psp:
           $ref: "#/components/schemas/PspInfo"
@@ -777,6 +778,9 @@ components:
     Routing:
       type: object
       description: Routing data for CI notification and PSP layer POS interaction
+      required:
+        - psp
+        - ci
       properties:
         ci:
           $ref: "#/components/schemas/ConnectionConfig"
@@ -787,6 +791,8 @@ components:
       description: CI information
       required:
         - fiscalCode
+        - logicalOffice
+        - workstation
       properties:
         fiscalCode:
           $ref: "#/components/schemas/CreditorInstitutionFiscalCode"
@@ -801,6 +807,7 @@ components:
         - id
         - broker
         - channel
+        - integration
       properties:
         id:
           $ref: "#/components/schemas/PspId"
@@ -820,10 +827,16 @@ components:
       properties:
         integrationType:
           type: string
+          enum:
+            - LEGACY
+            - STANDARD
         isActive:
           type: boolean
     ConnectionConfig:
       type: object
+      required:
+        - baseUrl
+        - primaryApiKeySecretRef
       properties:
         baseUrl:
           type: string
