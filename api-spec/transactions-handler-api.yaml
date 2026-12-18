@@ -64,15 +64,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProblemJson'
-        "404":
-          description: No result found
+        '429':
+          description: Too many requests
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ProblemJson"
+                $ref: '#/components/schemas/ProblemJson'
               example:
-                status: 404
-                detail: Not Found
+                status: 429
+                detail: Too many requests
         "500":
           description: Internal server error
           content:
