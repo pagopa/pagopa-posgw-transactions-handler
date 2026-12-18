@@ -777,8 +777,6 @@ components:
       description: CI information
       required:
         - fiscalCode
-        - logicalOffice
-        - workstation
       properties:
         fiscalCode:
           $ref: "#/components/schemas/CreditorInstitutionFiscalCode"
