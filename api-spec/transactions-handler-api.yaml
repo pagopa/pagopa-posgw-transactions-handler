@@ -762,30 +762,16 @@ components:
         - psp
         - creditorInstitution
         - terminalIds
-        - routing
       properties:
         psp:
           $ref: "#/components/schemas/PspInfo"
         creditorInstitution:
           $ref: "#/components/schemas/CreditorInstitutionInfo"
-        routing:
-          $ref: "#/components/schemas/Routing"
         terminalIds:
           type: array
           minItems: 0
           items:
             $ref: "#/components/schemas/TerminalId"
-    Routing:
-      type: object
-      description: Routing data for CI notification and PSP layer POS interaction
-      required:
-        - psp
-        - ci
-      properties:
-        ci:
-          $ref: "#/components/schemas/ConnectionConfig"
-        psp:
-          $ref: "#/components/schemas/ConnectionConfig"
     CreditorInstitutionInfo:
       type: object
       description: CI information
@@ -815,35 +801,6 @@ components:
           $ref: "#/components/schemas/PspBrokerCode"
         channel:
           $ref: "#/components/schemas/PspChannel"
-        integration:
-          $ref: "#/components/schemas/PspIntegration"
-    PspIntegration:
-      type: object
-      description: Psp integration data for the given Ec
-      required:
-        - integrationType
-        - isActive
-        - connectionConfig
-      properties:
-        integrationType:
-          type: string
-          enum:
-            - LEGACY
-            - STANDARD
-        isActive:
-          type: boolean
-    ConnectionConfig:
-      type: object
-      required:
-        - baseUrl
-        - primaryApiKeySecretRef
-      properties:
-        baseUrl:
-          type: string
-        primaryApiKeySecretRef:
-          type: string
-        secondaryApiKeySecretRef:
-          type: string
     PosSessionResponse:
       type: object
       properties:
