@@ -791,7 +791,6 @@ components:
         - id
         - broker
         - channel
-        - integration
       properties:
         id:
           $ref: "#/components/schemas/PspId"
@@ -805,7 +804,6 @@ components:
         sessionId:
           $ref: "#/components/schemas/SessionId"
       required:
-        - terminals
         - sessionId
     PosTerminal:
       type: object
