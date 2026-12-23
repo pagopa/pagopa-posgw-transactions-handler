@@ -14,13 +14,13 @@ import it.pagopa.posgw.transactions.handler.mappers.toSessionInitializedData
 import it.pagopa.posgw.transactions.handler.queues.publisher.SessionExpirePublisher
 import it.pagopa.posgw.transactions.handler.repositories.SessionsEventStoreRepository
 import java.time.Duration
+import java.time.ZoneOffset
 import java.util.UUID
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import reactor.core.publisher.Mono
-import java.time.ZoneOffset
 
 @Service
 class TransactionService(
@@ -68,7 +68,8 @@ class TransactionService(
             }
             .flatMap { sessionInitializedEvent ->
                 val sessionTimeout =
-                    sessionInitializedEvent.timestamp.atOffset(ZoneOffset.UTC)
+                    sessionInitializedEvent.timestamp
+                        .atOffset(ZoneOffset.UTC)
                         .plusMinutes(initSessionTtl)
 
                 val redisTtl = Duration.between(sessionInitializedEvent.timestamp, sessionTimeout)

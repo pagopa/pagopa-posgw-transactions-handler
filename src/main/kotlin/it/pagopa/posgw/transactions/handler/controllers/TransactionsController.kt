@@ -9,24 +9,21 @@ import it.pagopa.generated.posgw.transactions.handler.model.PosSessionResponseDt
 import it.pagopa.generated.posgw.transactions.handler.model.SessionStatusResponseDto
 import it.pagopa.posgw.transactions.handler.services.TransactionService
 import java.util.UUID
+import kotlinx.coroutines.reactive.awaitSingle
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.RestController
-import kotlinx.coroutines.reactive.awaitSingle
 
 @RestController
-class TransactionsController(
-    private val transactionService: TransactionService
-) : PosApi {
+class TransactionsController(private val transactionService: TransactionService) : PosApi {
 
     override suspend fun posGatewayPostPaymentSession(
         xCorrelationId: UUID,
         posSessionRequestDto: PosSessionRequestDto
     ): ResponseEntity<PosSessionResponseDto> =
-         transactionService
+        transactionService
             .posGatewayPostPaymentSession(xCorrelationId, posSessionRequestDto)
             .map { ResponseEntity.ok(it) }
             .awaitSingle()
-
 
     override suspend fun ciCreatePosPayment(
         sessionId: UUID,
