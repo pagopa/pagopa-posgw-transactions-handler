@@ -14,10 +14,11 @@ import it.pagopa.posgw.transactions.handler.mappers.toSessionInitializedData
 import it.pagopa.posgw.transactions.handler.queues.publisher.SessionExpirePublisher
 import it.pagopa.posgw.transactions.handler.repositories.SessionsEventStoreRepository
 import java.time.Duration
-import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.UUID
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import reactor.core.publisher.Mono
 
@@ -25,7 +26,8 @@ import reactor.core.publisher.Mono
 class TransactionService(
     val sessionsEventStoreRepository: SessionsEventStoreRepository<SessionInitializedData>,
     val paymentSessionRedisTemplate: PaymentSessionTemplateWrapper,
-    val sessionExpirePublisher: SessionExpirePublisher
+    val sessionExpirePublisher: SessionExpirePublisher,
+    @Value($$"${session.initialize.ttl.minutes}") val initSessionTtl: Long
 ) {
 
     val logger: Logger = LoggerFactory.getLogger(TransactionService::class.java)
@@ -66,9 +68,9 @@ class TransactionService(
             }
             .flatMap { sessionInitializedEvent ->
                 val sessionTimeout =
-                    OffsetDateTime.ofInstant(
-                            sessionInitializedEvent.timestamp, OffsetDateTime.now().offset)
-                        .plusMinutes(5)
+                    sessionInitializedEvent.timestamp
+                        .atOffset(ZoneOffset.UTC)
+                        .plusMinutes(initSessionTtl)
 
                 val redisTtl = Duration.between(sessionInitializedEvent.timestamp, sessionTimeout)
 
@@ -86,7 +88,7 @@ class TransactionService(
                             ),
                         transaction =
                             PaymentSession.Transaction(
-                                id = "mockeId", // mocked value, to be retrieved in next fase
+                                id = "", // mocked value, to be retrieved in next fase
                                 amount = 0, // mocked value, to be retrieved in next fase
                             ),
                         lifecycle =
