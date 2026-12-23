@@ -28,7 +28,9 @@ class SystemTelemetryPublisherTest {
 
         Mockito.`when`(systemTelemetryPublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(systemTelemetryPublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                systemTelemetryPublisher.publish(
+                    Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any())).thenReturn(Mono.empty())
@@ -46,7 +48,9 @@ class SystemTelemetryPublisherTest {
 
         Mockito.`when`(systemTelemetryPublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(systemTelemetryPublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                systemTelemetryPublisher.publish(
+                    Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any()))
