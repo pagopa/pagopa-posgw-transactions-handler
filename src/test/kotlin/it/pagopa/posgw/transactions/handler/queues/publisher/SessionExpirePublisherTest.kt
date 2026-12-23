@@ -28,7 +28,9 @@ class SessionExpirePublisherTest {
 
         Mockito.`when`(sessionExpirePublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(sessionExpirePublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                sessionExpirePublisher.publish(
+                    Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any())).thenReturn(Mono.empty())
@@ -46,7 +48,9 @@ class SessionExpirePublisherTest {
 
         Mockito.`when`(sessionExpirePublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(sessionExpirePublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                sessionExpirePublisher.publish(
+                    Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any()))

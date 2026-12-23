@@ -4,6 +4,7 @@ import com.azure.messaging.servicebus.ServiceBusClientBuilder
 import com.azure.messaging.servicebus.ServiceBusMessage
 import com.azure.messaging.servicebus.ServiceBusSenderAsyncClient
 import it.pagopa.posgw.transactions.handler.queues.ResourceType
+import java.time.OffsetDateTime
 import java.util.UUID
 import org.slf4j.Logger
 import reactor.core.publisher.Mono
@@ -27,10 +28,15 @@ interface Publisher {
             }
             .buildAsyncClient()
 
-    fun publish(message: String, properties: Map<String, Any> = mapOf()): Mono<String> {
+    fun publish(
+        message: String,
+        properties: Map<String, Any> = mapOf(),
+        scheduledAt: OffsetDateTime? = null
+    ): Mono<String> {
         val queueMessage =
             ServiceBusMessage(message).apply {
                 messageId = UUID.randomUUID().toString()
+                scheduledAt?.let { scheduledEnqueueTime = it }
                 applicationProperties.putAll(properties)
             }
 

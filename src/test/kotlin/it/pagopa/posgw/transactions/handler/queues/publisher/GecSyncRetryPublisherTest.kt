@@ -28,7 +28,8 @@ class GecSyncRetryPublisherTest {
 
         Mockito.`when`(gecSyncRetryPublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(gecSyncRetryPublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                gecSyncRetryPublisher.publish(Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any())).thenReturn(Mono.empty())
@@ -46,7 +47,8 @@ class GecSyncRetryPublisherTest {
 
         Mockito.`when`(gecSyncRetryPublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(gecSyncRetryPublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                gecSyncRetryPublisher.publish(Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any()))
