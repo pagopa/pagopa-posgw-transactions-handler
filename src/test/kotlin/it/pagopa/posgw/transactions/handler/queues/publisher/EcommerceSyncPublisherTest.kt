@@ -28,7 +28,9 @@ class EcommerceSyncPublisherTest {
 
         Mockito.`when`(ecommerceSyncPublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(ecommerceSyncPublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                ecommerceSyncPublisher.publish(
+                    Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any())).thenReturn(Mono.empty())
@@ -46,7 +48,9 @@ class EcommerceSyncPublisherTest {
 
         Mockito.`when`(ecommerceSyncPublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(ecommerceSyncPublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                ecommerceSyncPublisher.publish(
+                    Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any()))

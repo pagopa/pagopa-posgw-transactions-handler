@@ -28,7 +28,8 @@ class SessionPollPublisherTest {
 
         Mockito.`when`(sessionPollPublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(sessionPollPublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                sessionPollPublisher.publish(Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any())).thenReturn(Mono.empty())
@@ -46,7 +47,8 @@ class SessionPollPublisherTest {
 
         Mockito.`when`(sessionPollPublisher.client).thenReturn(clientMock)
 
-        Mockito.`when`(sessionPollPublisher.publish(Mockito.anyString(), Mockito.anyMap()))
+        Mockito.`when`(
+                sessionPollPublisher.publish(Mockito.anyString(), Mockito.anyMap(), Mockito.any()))
             .thenCallRealMethod()
 
         Mockito.`when`(clientMock.sendMessage(Mockito.any()))
